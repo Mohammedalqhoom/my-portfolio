@@ -14,6 +14,7 @@ A bilingual (English/Arabic) portfolio of business systems, desktop applications
 | SEJL | [Flutter financial-records application](https://github.com/Mohammedalqhoom/SEJL) |
 | Bank Management System | [C++ console business system](https://github.com/Mohammedalqhoom/Bank-Management-System-CPP) |
 | ATM System | [C++ console application](https://github.com/Mohammedalqhoom/ATM-System-CPP) |
+| RWAD Logo Studio | [React/Canvas visual branding tool](https://github.com/Mohammedalqhoom/rwad-logo-studio) |
 | My Notes | [RTL JavaScript notes application](https://github.com/Mohammedalqhoom/My_note.-) |
 
 The site's project details include only the code or documentation publicly available. The portfolio itself is also listed as a source-backed project.

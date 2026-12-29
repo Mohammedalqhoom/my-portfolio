@@ -14,8 +14,8 @@ const tailoringProject = {
   },
   category: "C# / WinForms / SQL Server / Crystal Reports / 3-Tier Architecture",
   description: {
-    ar: "ساهمت في هذا النظام التعاوني كتطبيق سطح مكتب متكامل لإدارة محلات الخياطة. يغطي النظام الطلبات، العملاء، المقاسات، الأقمشة والمخزون، فواتير الشراء، المستخدمين والصلاحيات، التقارير، والإعدادات. صُمم بأسلوب 3-Tier حتى يكون منطق العمل منفصلًا عن واجهات WinForms وطبقة الوصول إلى SQL Server.",
-    en: "I contributed to a collaborative desktop system for tailoring shop operations. The system covers orders, customers, measurements, fabrics and inventory, purchase invoices, users and RBAC permissions, reports, and settings. It uses a 3-Tier Architecture to separate the WinForms interface, business logic, and SQL Server data access.",
+    ar: "ساهمت في تطوير نظام تعاوني لإدارة طلبات الخياطة والعملاء والمقاسات والمخزون والفواتير والصلاحيات والتقارير. يفصل التصميم ثلاثي الطبقات بين واجهات WinForms ومنطق الأعمال وقاعدة SQL Server.",
+    en: "I contributed to a collaborative desktop system for tailoring shops, covering orders, customers, measurements, inventory, invoices, permissions and reports. Its three-tier design separates WinForms, business logic and SQL Server data access.",
   },
   speed: {
     ar: "نظام حقيقي متعدد الوحدات مع صلاحيات وتقارير",
@@ -50,8 +50,8 @@ const tajerProject = {
   },
   category: "Flutter / GetX / SQLite / Firebase / Offline First / sync_queue",
   description: {
-    ar: "في نظام تاجر ركزت على بناء تطبيق تجاري يعمل حتى بدون إنترنت. أضفت إدارة المنتجات والتصنيفات، الباركود والمخزون، الموردين والمشتريات، العملاء والفواتير، الديون والمدفوعات، التقارير، المستخدمين والأدوار، والخطط والاشتراكات. اعتمدت على SQLite للعمل المحلي السريع، وFirebase للحسابات والسحابة، وsync_queue لحفظ العمليات ثم رفعها عند عودة الاتصال بدون فقدان بيانات.",
-    en: "In Tajer, I focused on building a business app that keeps working even without internet. I added products and categories, barcode and inventory, suppliers and purchases, customers and invoices, debts and payments, reports, users and roles, plans and subscriptions. I used SQLite for fast local work, Firebase for accounts and cloud sync, and a sync_queue to store operations and upload them safely when the connection returns.",
+    ar: "نظام لإدارة المبيعات والمخزون والمشتريات والعملاء والفواتير والمدفوعات يعمل دون اتصال بالإنترنت. يعتمد على SQLite للتخزين المحلي وFirebase للمزامنة السحابية، مع طابور للعمليات المؤجلة حتى عودة الاتصال.",
+    en: "An offline-first Flutter system for sales, inventory, purchases, customers, invoices and payments. SQLite supports local data, while Firebase and a sync queue handle cloud synchronization when connectivity returns.",
   },
   speed: {
     ar: "Offline First مع مزامنة Firebase وطابور عمليات آمن",
@@ -73,8 +73,8 @@ const rowadCollectProject = {
   },
   category: "PHP / MySQL / PDO / JavaScript / mPDF / Responsive Web",
   description: {
-    ar: "بنيت هذا النظام لإدارة التحصيل والفوترة عبر الويب. عملت فيه على تسجيل الدخول، لوحة التحكم، إدارة العملاء والمستخدمين، إنشاء وتعديل الفواتير، تسجيل الدفعات، متابعة الحالات المتأخرة والمدفوعة والمستحقة، البحث والتصفية، وتوليد تقارير مالية PDF باستخدام mPDF.",
-    en: "I built this web system for billing and collection management. I worked on login, dashboard views, customer and user management, invoice creation and editing, payment tracking, paid/due/overdue status handling, search and filtering, and PDF financial reports generated with mPDF.",
+    ar: "نظام ويب لإدارة التحصيل والفوترة، يشمل العملاء والمستخدمين والفواتير والدفعات ومتابعة حالات السداد. يوفّر البحث والتصفية وتوليد تقارير مالية بصيغة PDF باستخدام mPDF.",
+    en: "A web-based billing and collections system for customers, invoices, payments and due-status tracking. It supports search, filtering and PDF financial reports generated with mPDF.",
   },
   speed: {
     ar: "نظام ويب ديناميكي مع تقارير PDF وحسابات مالية",
@@ -90,7 +90,7 @@ const i18n = {
     "nav.skip": "انتقل إلى المحتوى",
     "hero.eyebrow": "متاح للعمل عن بُعد · مطور برمجيات",
     "work.eyebrow": "أعمال مختارة / 01",
-    "work.note": "أنظمة أعمال وتطبيقات موثقة، مع روابط الكود أو الوثائق المتاحة لكل مشروع.",
+    "work.note": "أنظمة أعمال وتطبيقات موثّقة، مع الكود أو الوثائق المتاحة.",
     "project.screenshots": "شاهد واجهات التطبيق",
     "project.noPublicCode": "عرض وصف النظام · الكود غير مرتبط علنًا",
     "project.code": "المصدر على GitHub",
@@ -111,19 +111,19 @@ const i18n = {
     "stats.certificates": "شهادات",
     "fit.title": "ما الذي أحاول تقديمه في أي فريق؟",
     "fit.card1.title": "أبني على أساس برمجي واضح",
-    "fit.card1.text": "لا أتعامل مع البرمجة ككتابة أوامر فقط؛ أحاول فهم الفكرة، تقسيمها، ثم تطبيقها بأسلوب منظم يعتمد على OOP والبرمجة المهيكلة في C# وC++ وDart وPHP.",
+    "fit.card1.text": "أحلّل المتطلبات وأقسّم المشكلة قبل التنفيذ، وأستخدم مبادئ البرمجة الكائنية والمهيكلة لتنظيم الكود.",
     "fit.card2.title": "أحول الفكرة إلى مشروع يمكن تجربته",
-    "fit.card2.text": "أهتم بأن يكون عملي قابلًا للعرض والفحص، سواء كان تطبيق Flutter أو موقع ويب أو نظام PHP، مع تنظيم الملفات وتحسين تجربة المستخدم قدر الإمكان.",
+    "fit.card2.text": "أهتم بتنظيم الكود، وتوثيق المشاريع، وتصميم واجهات واضحة يمكن مراجعتها وتجربتها.",
     "fit.card3.title": "أتعلم بسرعة وأراجع عملي",
-    "fit.card3.text": "عندما أواجه أداة أو مشكلة جديدة أبحث، أجرب، وأحسن النتيجة خطوة بعد خطوة حتى أصل إلى حل واضح يمكن مشاركته على GitHub أو عرضه مباشرة.",
+    "fit.card3.text": "أبحث وأجرّب وأراجع الحلول تدريجيًا، مع التركيز على الجودة وسهولة الصيانة.",
     "snapshot.title": "ما أريد أن يعرفه مسؤول التوظيف عني",
     "snapshot.item1": "أفهم المشكلة والمتطلبات قبل التنفيذ، ثم أبني واجهة ومنطقًا خلفيًا وقاعدة بيانات متناسقة.",
     "snapshot.item2": "أتعامل مع التعقيد بهدوء: أقسم المشكلة، أنظم الكود، وأحافظ على وضوح الحل حتى مع المسائل الطويلة.",
     "snapshot.item3": "لدي مشاريع تجارية موثقة وصور وشهادات تدعم مهاراتي بدل الاكتفاء بسرد التقنيات.",
     "snapshot.item4": "أبحث عن فرصة برمجية عن بُعد، بدوام كامل أو جزئي، لأتعلم وأساهم في تقديم قيمة من المهام الأولى.",
-    "work.title": "مشاريع تستند إلى احتياجات حقيقية",
+    "work.title": "مشاريع مختارة",
     "skills.title": "المهارات والتقنيات",
-    "skills.note": "كتبت هذه المهارات بشكل مباشر حتى يعرف مسؤول التوظيف المجالات التي أعمل عليها وما الذي أستطيع تطويره.",
+    "skills.note": "مهاراتي التقنية منظّمة بحسب مجالات العمل، من التطوير إلى هندسة البرمجيات.",
     "backend.title": "أقوى جانب أعمل على تطويره هو الباك إند وقواعد البيانات",
     "backend.note": "أهتم ببناء منطق واضح، قواعد بيانات منظمة، وربط الواجهات بعمليات يمكن فهمها وفحصها وتطويرها.",
     "backend.card1.title": "أفكر بالكائنات والطبقات",
@@ -230,13 +230,13 @@ const i18n = {
     "nav.skip": "Skip to content",
     "hero.eyebrow": "OPEN TO REMOTE WORK · SOFTWARE DEVELOPER",
     "work.eyebrow": "SELECTED WORK / 01",
-    "work.note": "Business systems and applications documented with available source code or technical evidence.",
+    "work.note": "Business systems and applications, with available source code or project documentation.",
     "project.screenshots": "View application screens",
     "project.noPublicCode": "System description · public source not linked",
     "project.code": "View source on GitHub",
-    "project.screenshot": "PROJECT SCREEN",
-    "project.logo": "PROJECT IDENTITY",
-    "project.source": "SOURCE AVAILABLE",
+    "project.screenshot": "Application screen",
+    "project.logo": "Project identity",
+    "project.source": "Source available",
     "nav.fit": "My Approach",
     "nav.work": "Projects",
     "nav.skills": "Skills",
@@ -251,19 +251,19 @@ const i18n = {
     "stats.certificates": "Certificates",
     "fit.title": "What I Try to Bring to a Team",
     "fit.card1.title": "I Build on a Clear Programming Foundation",
-    "fit.card1.text": "I do not treat programming as writing commands only. I try to understand the idea, break it down, then implement it with organized OOP and structured programming in C#, C++, Dart, and PHP.",
+    "fit.card1.text": "I analyze requirements and break problems down before organizing implementation around OOP and structured programming.",
     "fit.card2.title": "I Turn Ideas into Work You Can Review",
-    "fit.card2.text": "I care about making my work visible and testable, whether it is a Flutter app, web interface, or PHP system, with file organization and user experience in mind.",
+    "fit.card2.text": "I organize code, document projects and build clear interfaces that others can review and try.",
     "fit.card3.title": "I Learn Fast and Improve My Work",
-    "fit.card3.text": "When I face a new tool or problem, I research, test, and improve step by step until I reach a clear result that can be shared on GitHub or shown directly.",
+    "fit.card3.text": "I research, test and improve solutions incrementally, with attention to quality and maintainability.",
     "snapshot.title": "What I Want Recruiters to Know About Me",
     "snapshot.item1": "I understand the problem and requirements before implementation, then build a consistent interface, backend logic, and database.",
     "snapshot.item2": "I handle complexity calmly: I break problems down, organize code, and keep solutions clear even across long problem sets.",
     "snapshot.item3": "My business-focused projects, screenshots, and certificates support my skills instead of only listing technologies.",
     "snapshot.item4": "I am open to remote junior software opportunities, full-time or part-time, where I can learn quickly and contribute meaningful work.",
-    "work.title": "Software built around real needs.",
+    "work.title": "Selected projects",
     "skills.title": "Skills and Technologies",
-    "skills.note": "I wrote these skills directly so recruiters can quickly understand the areas I work in and the tools I can grow with.",
+    "skills.note": "My technical toolkit, grouped by development area and engineering practice.",
     "backend.title": "The Area I Am Strengthening Most Is Backend and Databases",
     "backend.note": "I care about building clear logic, organized databases, and interface connections that can be understood, reviewed, and improved.",
     "backend.card1.title": "I Think in Objects and Layers",
@@ -371,26 +371,26 @@ const i18n = {
 const defaults = {
   identity: {
     name: { ar: "محمد القحوم", en: "Mohammad Al-Qhoom" },
-    role: { ar: "مطور برمجيات | أنظمة الأعمال والباك إند", en: "Software Developer | Business Systems & Backend" },
+    role: { ar: "مطوّر برمجيات | أنظمة الأعمال والتطوير الخلفي", en: "Software Developer | Business Systems & Backend" },
     availability: {
       ar: "متاح لفرص العمل عن بُعد · دوام كامل أو جزئي",
       en: "Available for remote work · Full-time or part-time",
     },
     headline: {
-      ar: "أبني أنظمة أعمال عملية، من الفكرة إلى التنفيذ.",
-      en: "I build business systems, from idea to implementation.",
+      ar: "أطوّر أنظمة أعمال عملية وقابلة للتطوير.",
+      en: "I build practical business systems.",
     },
     bio: {
-      ar: "أنا محمد القحوم، مطور برمجيات أعمل على أنظمة الأعمال وقواعد البيانات وتطبيقات الويب والموبايل باستخدام C# و.NET وPHP وFlutter. أبدأ بفهم المتطلبات قبل اختيار التقنية، ثم أصمم حلاً منظمًا يمكن تطويره وصيانته.",
-      en: "I am Mohammad Al-Qhoom, a software developer working on business systems, databases, web and mobile applications. My hands-on work spans C#/.NET, SQL Server, PHP/MySQL, and Flutter. I start with understanding requirements and design maintainable solutions, then choose the right technology for the job.",
+      ar: "أنا محمد القحوم، مطوّر برمجيات أعمل على تطبيقات سطح المكتب والويب والهواتف باستخدام C#‎ و.NET وPHP وFlutter. أركّز على فهم المتطلبات وتصميم قواعد البيانات وبناء حلول قابلة للصيانة.",
+      en: "I am Mohammad Al-Qhoom, a software developer working across desktop, web and mobile applications with C#/.NET, SQL Server, PHP/MySQL and Flutter. I focus on understanding requirements, designing data models and building maintainable software.",
     },
     photo: "assets/profile-mohammed.png",
   },
-  metrics: { projects: 8, technologies: 44, certificates: 11 },
+  metrics: { projects: 9, technologies: 44, certificates: 11 },
   links: {
-    email: "mhmdalqhwm27@gmail.com",
+    email: "alqhoom.dev@gmail.com",
     github: "https://github.com/Mohammedalqhoom",
-    linkedin: "https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394",
+    linkedin: "https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394/",
     cv: "#",
   },
   skills: [
@@ -474,6 +474,15 @@ const defaults = {
       description: { ar: "تطبيق ويب RTL لتنظيم الملاحظات والبحث والفرز والتحرير والحذف والألوان وتبديل المظهر مع حفظ محلي.", en: "An RTL web notes app featuring search, sorting, editing, deletion, color labels, theme switching, and local persistence." },
       speed: { ar: "تطبيق ويب خفيف مع تخزين محلي", en: "Lightweight web app with local persistence" },
       github: "https://github.com/Mohammedalqhoom/My_note.-",
+    },
+    {
+      id: "rwad-logo-studio",
+      title: { ar: "استوديو رواد لتصميم الهوية البصرية", en: "RWAD Logo Studio" },
+      category: "React / Tailwind CSS / HTML Canvas",
+      description: { ar: "أداة ويب للتصميم البصري تتيح قوالب صور منصات التواصل والمعاينة المباشرة وتخصيص عرض الصور وتصديرها بصيغة JPEG.", en: "A browser-based visual branding tool with social media image presets, live visual previews, customizable image presentation and JPEG export." },
+      speed: { ar: "معاينة وتصدير صور عبر المتصفح", en: "Browser-based visual previews and export" },
+      github: "https://github.com/Mohammedalqhoom/rwad-logo-studio",
+      demo: "https://rwad-logo-studio.vercel.app/",
     },
     {
       id: "portfolio",
@@ -584,9 +593,9 @@ function ensureFeaturedProjects(currentState) {
 function ensureProfileLinks(currentState) {
   currentState.links = {
     ...currentState.links,
-    email: "mhmdalqhwm27@gmail.com",
+    email: "alqhoom.dev@gmail.com",
     github: "https://github.com/Mohammedalqhoom",
-    linkedin: "https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394",
+    linkedin: "https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394/",
   };
   return currentState;
 }
@@ -747,6 +756,7 @@ function renderIdentity() {
     .join("");
 
   if (portrait) {
+    portrait.classList.toggle("portrait-legacy-crop", state.identity.photo === defaults.identity.photo);
     if (state.identity.photo) {
       portrait.innerHTML = `<img src="${escapeAttr(state.identity.photo)}" alt="${escapeAttr(localize(state.identity.name))}" width="300" height="300" />`;
     } else {
@@ -780,13 +790,42 @@ function renderSkills() {
   const grid = document.querySelector("#skillsGrid");
   if (!grid) return;
   grid.innerHTML = "";
-  state.skills.forEach((skill, index) => {
-    const chip = document.createElement("span");
-    chip.className = "skill-chip";
-    chip.textContent = localize(skill);
-    chip.style.transitionDelay = `${index * 35}ms`;
-    grid.appendChild(chip);
+  const groups = [
+    { title: { ar: "التطوير الخلفي وسطح المكتب", en: "Backend & desktop" }, keys: ["C#", "C# Backend", "PHP", "Java", "C++", "REST Concepts", "PDO", "mPDF", "PDF Reports"] },
+    { title: { ar: "تطبيقات الويب والهواتف", en: "Web & mobile" }, keys: ["Flutter", "Dart", "GetX", "HTML", "CSS", "JavaScript", "Firebase", "Controllers / Models"] },
+    { title: { ar: "البيانات وأنظمة الأعمال", en: "Data & business systems" }, keys: ["SQL Server", "MySQL", "SQLite", "Database Design", "Data Modeling", "ERP Systems", "Inventory Systems", "POS Workflows", "RBAC Permissions", "Business Automation", "Offline First", "Sync Queue"] },
+    { title: { ar: "هندسة البرمجيات", en: "Software engineering" }, keys: ["Software Engineering", "System Design", "OOP", "Clean Architecture", "Repository Pattern", "Clean Code Basics", "Structured Programming", "Advanced Problem Solving", "Divide & Conquer", "System-Level Thinking", "GitHub", "Agile", "Scrum", "Design Thinking", "Fast Learning"] },
+  ];
+  const remaining = new Map(state.skills.map((skill) => [localizeSkillKey(skill), skill]));
+  function addGroup(title, skills) {
+    if (!skills.length) return;
+    const group = document.createElement("section");
+    group.className = "skill-group";
+    const heading = document.createElement("h3");
+    heading.textContent = localize(title);
+    const chips = document.createElement("div");
+    chips.className = "skill-items";
+    for (const skill of skills) {
+      const chip = document.createElement("span");
+      chip.className = "skill-chip";
+      chip.textContent = localize(skill);
+      chips.appendChild(chip);
+    }
+    group.appendChild(heading);
+    group.appendChild(chips);
+    grid.appendChild(group);
+  }
+  groups.forEach(({ title, keys }) => {
+    const skills = keys.flatMap((key) => {
+      const normalized = key.toLowerCase();
+      if (!remaining.has(normalized)) return [];
+      const skill = remaining.get(normalized);
+      remaining.delete(normalized);
+      return [skill];
+    });
+    addGroup(title, skills);
   });
+  addGroup({ ar: "مهارات إضافية", en: "Additional skills" }, [...remaining.values()]);
 }
 
 function renderProjects() {
