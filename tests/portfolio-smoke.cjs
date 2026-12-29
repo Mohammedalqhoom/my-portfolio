@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 const js = fs.readFileSync(path.join(root, "app.js"), "utf8");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(root, "identity.css"), "utf8");
-const originalEmail = "mhmdalqhwm27@gmail.com";
+const publicContactEmail = "alqhoom.dev@gmail.com";
 class ClassList {
   constructor(...names) { this.names = new Set(names); }
   contains(name) { return this.names.has(name); }
@@ -63,26 +63,31 @@ function boot(saved = {}) {
   vm.runInContext(js, context, { filename: "app.js" });
   return { context,doc,storage,page,$:doc.querySelector };
 }
-test("fresh state renders all 8 documented cards, 11 certificates, and direct source links", () => {
+test("fresh state renders all 9 documented cards, 11 certificates, and direct source links", () => {
   const {context,doc,$}=boot();
   assert.equal(doc.documentElement.lang, "en");
   assert.equal(doc.documentElement.dir, "ltr");
+  assert.ok($("#portrait").classList.contains("portrait-legacy-crop"));
   assert.equal(doc.documentElement.classList.contains("light"), true);
-  assert.equal($("#projectGrid").children.length, 8);
-  assert.equal(vm.runInContext("state.metrics.projects",context),8);
+  assert.equal($("#projectGrid").children.length, 9);
+  assert.equal(vm.runInContext("state.metrics.projects",context),9);
   assert.equal(vm.runInContext("state.metrics.certificates",context),11);
-  assert.equal($("#skillsGrid").children.length, Number($('[data-stat="technologies"]').textContent));
+  const groups = $("#skillsGrid").children;
+  assert.equal(groups.length, 4);
+  assert.equal(groups.reduce((total,group) => total + group.children[1].children.length,0), Number($('[data-stat="technologies"]').textContent));
   assert.match($("#projectGrid").children[0].innerHTML, /Tailoring-Management-System_MTS/);
   assert.match($("#projectGrid").children[0].innerHTML, /contributed to a collaborative/);
   assert.match($("#projectGrid").children[1].innerHTML, /assets\/tager-system-reference\.pdf/);
   assert.equal(($("#projectGrid").children[1].innerHTML.match(/tajer-screen-\d+\.jpg/g) ?? []).length,20);
   assert.match($("#projectGrid").children[2].innerHTML, /public source not linked/);
   const markup = $("#projectGrid").children.map(x=>x.innerHTML).join("\n");
-  for (const repo of ["SEJL","Bank-Management-System-CPP","ATM-System-CPP","My_note.-","my-portfolio"]) assert.ok(markup.includes("github.com/Mohammedalqhoom/"+repo),repo);
+  for (const repo of ["SEJL","Bank-Management-System-CPP","ATM-System-CPP","My_note.-","rwad-logo-studio","my-portfolio"]) assert.ok(markup.includes("github.com/Mohammedalqhoom/"+repo),repo);
   assert.equal(doc.querySelectorAll('[data-field="githubLink"]').length,2);
+  assert.equal(doc.querySelectorAll('[data-field="linkedinLink"]').length,2);
+  for (const link of doc.querySelectorAll('[data-field="linkedinLink"]')) assert.equal(link.href,"https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394/");
   for (const link of doc.querySelectorAll('[data-field="githubLink"]')) assert.equal(link.href,"https://github.com/Mohammedalqhoom");
-  assert.equal($('[data-field="emailLink"]').href,`mailto:${originalEmail}`);
-  assert.equal($('[data-field="cvLink"]').href,`mailto:${originalEmail}?subject=CV%20request`);
+  assert.equal($('[data-field="emailLink"]').href,`mailto:${publicContactEmail}`);
+  assert.equal($('[data-field="cvLink"]').href,`mailto:${publicContactEmail}?subject=CV%20request`);
   assert.match($('[data-field="headline"]').textContent,/business systems/);
   assert.ok(!markup.includes('Ready to review on GitHub'));
 });
@@ -93,10 +98,10 @@ test("language switch fully rerenders projects, updates RTL, and persists choice
   assert.equal(p.doc.documentElement.dir,"rtl");
   assert.match(p.$("#projectGrid").children[0].innerHTML,/نظام إدارة محلات الخياطة/);
   assert.match(p.$("#projectGrid").children[1].innerHTML,/شاهد واجهات التطبيق/);
-  assert.equal(p.$("#projectGrid").children.length,8);
+  assert.equal(p.$("#projectGrid").children.length,9);
   p=boot(Object.fromEntries(p.storage));
   assert.equal(p.doc.documentElement.lang,"ar");
-  assert.equal(p.$("#projectGrid").children.length,8);
+  assert.equal(p.$("#projectGrid").children.length,9);
   p.$("#langToggle").click();
   assert.equal(p.doc.documentElement.lang,"en");
 });
@@ -112,16 +117,18 @@ test("light default, dark control and persisted dark theme", () => {
   assert.equal(p.doc.documentElement.classList.contains("light"),true);
 });
 test("prior storage removes generic placeholders, keeps custom projects, fixes counts without duplication", () => {
-  const existing = {identity:{name:{ar:"محمد القحوم",en:"Mohammed Alqahom"}},metrics:{projects:40,technologies:60},projects:[
+  const existing = {identity:{name:{ar:"محمد القحوم",en:"Mohammed Alqahom"}},metrics:{projects:40,technologies:60},links:{email:"previous@example.invalid"},projects:[
     {title:{ar:"test",en:"Flutter Task and Productivity App"},category:"Flutter"},
     {id:"rowad-collect-web-billing-system",title:{en:"Rowad"},github:"https://github.com/Mohammedalqhoom"},
     {title:{en:"Tailoring Management System (MTS)"},github:"https://github.com/MOGAHEDMOHAMMED/Tailoring-Management-System_MTS.git"},
     {id:"custom-project",title:{en:"Custom retained project"},category:"Web",description:{en:"Project details"},github:"#",demo:"#"},
   ]};
   const p=boot({"mohammed-alqahom-portfolio-v3":JSON.stringify(existing)});
-  assert.equal(p.$("#projectGrid").children.length,9);
-  assert.equal(p.$('[data-stat="projects"]').textContent,"9");
-  assert.match(p.$("#projectGrid").children[8].innerHTML,/Custom retained project/);
+  assert.equal(p.$("#projectGrid").children.length,10);
+  assert.equal(p.$('[data-stat="projects"]').textContent,"10");
+  assert.equal(p.$('[data-field="emailLink"]').href,`mailto:${publicContactEmail}`);
+  assert.equal(p.$('[data-field="cvLink"]').href,`mailto:${publicContactEmail}?subject=CV%20request`);
+  assert.match(p.$("#projectGrid").children[9].innerHTML,/Custom retained project/);
   assert.equal(p.$("#projectGrid").children.filter(x=>x.id==="project-rowad-collect-web-billing-system").length,1);
   assert.equal(p.$('[data-field="name"]').textContent,"Mohammad Al-Qhoom");
 });
@@ -134,7 +141,7 @@ test("all local assets referenced by HTML and JavaScript exist; 11 certificate l
   assert.ok(html.includes('Introduction to Programming Using C++ – Level 2'));
   assert.ok(js.includes('Introduction to Programming Using C++ – Level 2'));
   const publicEmails = new Set((html + "\n" + js).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi) || []);
-  assert.deepEqual([...publicEmails], [originalEmail]);
+  assert.deepEqual([...publicEmails], [publicContactEmail]);
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);
 });
