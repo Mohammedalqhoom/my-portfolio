@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio of Mohammed Alqahom, a junior full stack developer focused on C# .NET, web development, Flutter, backend systems, SQL Server, PHP, and practical software projects."
+      content="Portfolio of Mohammad Al-Qhoom, a software developer building business systems with C#/.NET, SQL Server, PHP/MySQL and Flutter. Available for remote opportunities."
     />
     <title>محمد القحوم | Software Developer</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Mohammad Al-Qhoom | Software Developer" />
+    <meta property="og:description" content="Business systems, backend development, databases and Flutter projects. Open to remote opportunities." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mohammedalqhoom.github.io/my-portfolio/" />
+    <link rel="canonical" href="https://mohammedalqhoom.github.io/my-portfolio/" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="identity.css" />
   </head>
   <body>
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#home" data-i18n="nav.skip">انتقل إلى المحتوى</a>
 
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Home">
@@ -19,8 +26,8 @@
         <span data-field="name">محمد القحوم</span>
       </a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#fit" data-i18n="nav.fit">طريقتي</a>
         <a href="#work" data-i18n="nav.work">المشاريع</a>
+        <a href="#fit" data-i18n="nav.fit">طريقتي</a>
         <a href="#skills" data-i18n="nav.skills">المهارات</a>
         <a href="#backend" data-i18n="nav.backend">الباك إند</a>
         <a href="#certificates" data-i18n="nav.certificates">الشهادات</a>
@@ -29,8 +36,8 @@
       </nav>
       <div class="top-actions">
         <button class="language-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
-        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme">
-          <span class="sun-icon"></span>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark theme" aria-pressed="false">
+          <span class="sun-icon" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -38,38 +45,43 @@
     <main>
       <section class="hero" id="home">
         <div class="hero-copy reveal">
-          <p class="eyebrow">Software Engineer / Business Systems / ERP / POS</p>
-          <h1 data-field="headline">أنا محمد القحوم، أبني أنظمة أعمال قبل أن أكتب الكود.</h1>
+          <p class="eyebrow" data-i18n="hero.eyebrow">متاح للعمل عن بُعد · مطوّر برمجيات</p>
+          <h1 data-field="headline">أطوّر أنظمة أعمال عملية وقابلة للتطوير.</h1>
           <p class="hero-text" data-field="bio">
-            مهندس برمجيات شغوف بتصميم وبناء الأنظمة التجارية وحلول الأعمال التي تساعد الشركات على العمل بكفاءة أكبر واتخاذ قرارات أفضل. أؤمن أن نجاح أي مشروع لا يبدأ من كتابة الكود، بل من فهم المشكلة، تحليل المتطلبات، تصميم بنية قوية، وقاعدة بيانات سليمة.
+            أنا محمد القحوم، مطوّر برمجيات أعمل على تطبيقات سطح المكتب والويب والهواتف باستخدام C#‎ و.NET وPHP وFlutter. أركّز على فهم المتطلبات وتصميم قواعد البيانات وبناء حلول قابلة للصيانة.
           </p>
           <div class="hero-actions">
             <a class="primary-action" href="#work" data-i18n="hero.projects">استعراض المشاريع</a>
             <a class="ghost-action" href="#contact" data-i18n="hero.cv">طلب السيرة الذاتية</a>
           </div>
+          <div class="hero-social" aria-label="Professional profiles">
+            <a class="profile-link linkedin-hero-link" data-field="linkedinLink" href="https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394/" target="_blank" rel="noreferrer"><span class="profile-link-mark" aria-hidden="true">in</span>LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="profile-link" data-field="githubLink" href="https://github.com/Mohammedalqhoom" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
           <div class="credential-strip" aria-label="Highlights">
-            <span>System Design</span>
-            <span>ERP + POS Systems</span>
-            <span>Database Design</span>
+            <span>C# / .NET</span>
+            <span>SQL Server / MySQL</span>
+            <span>Flutter / PHP</span>
           </div>
         </div>
 
         <aside class="profile-panel reveal" aria-label="Profile summary">
-          <div class="portrait" id="portrait" role="img" aria-label="Profile photo">
-            <span>مق</span>
+          <div class="portrait portrait-legacy-crop" id="portrait" role="img" aria-label="Profile photo">
+            <img src="assets/profile-mohammed.png" alt="محمد القحوم" width="300" height="300" />
           </div>
           <div>
-            <p class="panel-kicker" data-field="availability">أبني حلول أعمال قابلة للتوسع تبدأ من فهم المشكلة وتصميم النظام</p>
-            <h2 data-field="role">Software Engineer | Business Systems Developer</h2>
+            <p class="panel-kicker" data-field="availability">متاح لفرص العمل عن بُعد · دوام كامل أو جزئي</p>
+            <h2 data-field="name">محمد القحوم</h2>
+            <p class="profile-role" data-field="role">Software Developer | Business Systems &amp; Backend</p>
           </div>
           <dl class="quick-stats">
             <div>
-              <dt data-stat="projects">12</dt>
+              <dt data-stat="projects">9</dt>
               <dd data-i18n="stats.projects">مشروع</dd>
             </div>
             <div>
-              <dt data-stat="technologies">12</dt>
-              <dd data-i18n="stats.tech">تقنيات</dd>
+              <dt data-stat="technologies">44</dt>
+              <dd data-i18n="stats.tech">مهارة</dd>
             </div>
             <div>
               <dt data-stat="certificates">11</dt>
@@ -77,11 +89,20 @@
             </div>
           </dl>
           <div class="role-tags" aria-label="Suitable roles">
-            <span>Flutter + C# Apps</span>
-            <span>ERP / POS / Inventory</span>
-            <span>Clean Architecture</span>
+            <span>Desktop + Web</span>
+            <span>Business Systems</span>
+            <span>Database Design</span>
           </div>
         </aside>
+      </section>
+
+      <section class="section" id="work">
+        <div class="section-heading reveal">
+          <p class="eyebrow" data-i18n="work.eyebrow">أعمال مختارة / 01</p>
+          <h2 data-i18n="work.title">مشاريع مختارة</h2>
+          <p class="section-note" data-i18n="work.note">أنظمة أعمال وتطبيقات موثّقة، مع الكود أو الوثائق المتاحة.</p>
+        </div>
+        <div class="project-grid" id="projectGrid"></div>
       </section>
 
       <section class="section fit-section" id="fit">
@@ -121,14 +142,6 @@
             <li data-i18n="snapshot.item4">أبحث عن فرصة Junior أتعلم فيها بسرعة وأقدم قيمة واضحة من أول المهام.</li>
           </ul>
         </div>
-      </section>
-
-      <section class="section" id="work">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Projects</p>
-          <h2 data-i18n="work.title">مشاريع كتبتها لتوضح طريقة تفكيري ومستواي</h2>
-        </div>
-        <div class="project-grid" id="projectGrid"></div>
       </section>
 
       <section class="section skills-section" id="skills">
@@ -176,7 +189,7 @@
         <div class="section-heading reveal">
           <p class="eyebrow">Certificates</p>
           <h2 data-i18n="certificates.title">شهادات تدعم الأساس البرمجي</h2>
-          <p class="section-note" data-i18n="certificates.note">أضيف هنا الشهادات التي تثبت عملي على الخوارزميات، حل المشكلات، C، Java، OOP، Agile، والتفكير التصميمي، مع تركيز خاص على النضج العملي في Level 4.</p>
+          <p class="section-note" data-i18n="certificates.note">أضيف هنا الشهادات التي تثبت عملي على الخوارزميات، حل المشكلات، C++، Java، OOP، Agile، والتفكير التصميمي، مع تركيز خاص على النضج العملي في Level 4.</p>
         </div>
         <div class="certificates-grid reveal">
           <article class="certificate-card certificate-proof">
@@ -225,8 +238,8 @@
           </article>
           <article class="certificate-card">
             <span>ProgrammingAdvices</span>
-            <h3 data-i18n="certificates.card2.title">Introduction to Programming using C - Level 2</h3>
-            <p data-i18n="certificates.card2.text">أساس قوي في البرمجة باستخدام لغة C.</p>
+            <h3 data-i18n="certificates.card2.title">Introduction to Programming Using C++ – Level 2</h3>
+            <p data-i18n="certificates.card2.text">أساس قوي في البرمجة باستخدام لغة C++.</p>
             <a href="assets/certificate-c-level-2.pdf" target="_blank" rel="noreferrer" data-i18n="certificates.open">فتح الشهادة</a>
           </article>
           <article class="certificate-card">
@@ -300,11 +313,11 @@
           <h2 data-i18n="contact.title">للتواصل أو طلب السيرة الذاتية</h2>
         </div>
         <div class="contact-stack reveal">
-          <a class="contact-link" data-field="emailLink" href="mailto:mhmdalqhwm27@gmail.com">mhmdalqhwm27@gmail.com</a>
+          <a class="contact-link" data-field="emailLink" href="mailto:alqhoom.dev@gmail.com">alqhoom.dev@gmail.com</a>
           <div class="social-row">
-            <a data-field="githubLink" href="#" target="_blank" rel="noreferrer">GitHub</a>
-            <a data-field="linkedinLink" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a data-field="cvLink" href="#" target="_blank" rel="noreferrer" data-i18n="contact.cv">السيرة الذاتية</a>
+            <a data-field="githubLink" href="https://github.com/Mohammedalqhoom" target="_blank" rel="noreferrer">GitHub</a>
+            <a data-field="linkedinLink" href="https://www.linkedin.com/in/mohammad-al-qhoom-4406a5394/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a data-field="cvLink" href="mailto:alqhoom.dev@gmail.com?subject=CV%20request" data-i18n="contact.cv">طلب السيرة الذاتية</a>
           </div>
         </div>
       </section>
@@ -314,6 +327,7 @@
       <p>© <span id="year"></span> <span data-field="name">محمد القحوم</span>. <span data-i18n="footer.rights">جميع الحقوق محفوظة.</span></p>
     </footer>
 
-    <script src="app.js"></script>
+    <noscript><p class="no-script">يرجى تفعيل JavaScript لعرض المشاريع وتبديل اللغة. / Enable JavaScript to see project cards and switch languages. <a href="https://github.com/Mohammedalqhoom">GitHub ↗</a></p></noscript>
+    <script src="app.js" defer></script>
   </body>
 </html>
